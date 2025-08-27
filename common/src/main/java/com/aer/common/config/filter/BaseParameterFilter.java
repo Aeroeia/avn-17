@@ -1,11 +1,10 @@
-
 package com.aer.common.config.filter;
-import com.aer.common.config.filter.wrapper.CustomizeRequestWrapper;
+
+import cn.hutool.core.util.StrUtil;
 import com.aer.common.threadlocal.BaseParameterHolder;
 import com.aer.common.utils.StringUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import com.aer.common.utils.StringUtil;
 import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,8 +21,15 @@ import static com.aer.common.constant.Constant.*;
 public class BaseParameterFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response, final FilterChain filterChain) throws ServletException, IOException {
-        ServletInputStream sis = request.getInputStream();
-        String requestBody  = StringUtil.inputStreamConvertString(sis);
+        // 使用包装后的请求来读取流，避免直接读取原始流
+        String requestBody = "";
+        if (request instanceof com.aer.common.config.filter.wrapper.CustomizeRequestWrapper) {
+            requestBody = ((com.aer.common.config.filter.wrapper.CustomizeRequestWrapper) request).getRequestBody();
+        } else {
+            ServletInputStream sis = request.getInputStream();
+            requestBody = StringUtil.inputStreamConvertString(sis);
+        }
+        
         if (StringUtil.isNotEmpty(requestBody)) {
             requestBody = requestBody.replaceAll(" ", "").replaceAll("\r\n","");
         }
@@ -31,10 +37,10 @@ public class BaseParameterFilter extends OncePerRequestFilter {
         String gray = request.getHeader(GRAY_PARAMETER);
         String userId = request.getHeader(USER_ID);
         String code = request.getHeader(CODE);
-
+        
         try {
             if (StringUtil.isNotEmpty(traceId)) {
-                BaseParameterHolder.setParameter(TRACE_ID,traceId);
+                    BaseParameterHolder.setParameter(TRACE_ID,traceId);
                 MDC.put(TRACE_ID,traceId);
             }
             if (StringUtil.isNotEmpty(gray)) {

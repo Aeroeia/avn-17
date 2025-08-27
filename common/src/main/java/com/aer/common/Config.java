@@ -17,7 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Import({MyBatisConfig.class, SwaggerConfig.class, JsonConfig.class})
 public class Config {
     @Bean
-    @Order(2)
+    @Order(1)
     public BaseParameterFilter filter(){
         return new BaseParameterFilter();
     }
