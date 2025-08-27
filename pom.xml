@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.avn</groupId>
+    <artifactId>Avn-17</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+    <name>Avn-17</name>
+    <description>Avn-17</description>
+    <modules>
+        <module>common</module>
+        <module>gateway</module>
+        <module>service</module>
+        <module>initialize</module>
+        <module>auth</module>
+    </modules>
+    <properties>
+        <revision>1.0.0</revision>
+        <java.version>17</java.version> <!-- Java 版本 -->
+        <project.sourceEncoding>UTF-8</project.sourceEncoding> <!-- 项目源码编码 -->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding> <!-- 项目报告输出编码 -->
+        <spring-boot.version>3.3.0</spring-boot.version> <!-- Spring Boot 版本 -->
+        <spring-cloud.version>2023.0.2</spring-cloud.version> <!-- Spring Cloud 版本 -->
+        <spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version> <!-- Spring Cloud Alibaba 版本 -->
+        <oshi-core.version>6.2.2</oshi-core.version> <!-- Oshi 系统信息库版本 -->
+        <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version> <!-- Maven 编译插件版本 -->
+        <jdk.version>17</jdk.version> <!-- JDK 版本 -->
+        <nacos.version>2.0.3</nacos.version> <!-- Nacos 服务注册发现版本 -->
+        <jasypt.version>3.0.5</jasypt.version> <!-- Jasypt 配置加密库版本 -->
+        <maven-compiler.version>3.8.1</maven-compiler.version> <!-- Maven 编译插件版本（重复项） -->
+        <maven-resources.version>3.2.0</maven-resources.version> <!-- Maven 资源处理插件版本 -->
+        <maven-source.version>3.2.1</maven-source.version> <!-- Maven 源码打包插件版本 -->
+        <flatten-maven.version>1.4.1</flatten-maven.version> <!-- Flatten Maven 插件版本 -->
+        <fastjson.version>2.0.9</fastjson.version> <!-- Fastjson 2.x 版本（覆盖上面的1.2.83） -->
+        <oshi-core.version>6.2.2</oshi-core.version> <!-- Oshi 系统信息库版本（重复项） -->
+        <commons-lang.version>2.6</commons-lang.version> <!-- Apache Commons Lang 工具库版本 -->
+        <jjwt.version>0.9.1</jjwt.version> <!-- Java JWT 库版本 -->
+        <hutool.version>5.8.25</hutool.version> <!-- Hutool 工具库版本 -->
+        <log4j.version>2.17.0</log4j.version> <!-- Log4j 2 版本 -->
+        <pagehelper.version>5.2.0</pagehelper.version> <!-- MyBatis 分页插件版本 -->
+        <commons-collections.version>3.2.2</commons-collections.version> <!-- Apache Commons Collections 版本 -->
+        <spring-boot-admin-starter-server.version>3.3.0</spring-boot-admin-starter-server.version> <!-- Spring Boot Admin 服务端版本 -->
+        <mybatis-plus.version>3.5.5</mybatis-plus.version> <!-- MyBatis Plus 版本 -->
+        <mybatis-plus-generator.version>3.5.5</mybatis-plus-generator.version> <!-- MyBatis Plus 代码生成器版本 -->
+        <freemarker.version>2.3.29</freemarker.version> <!-- FreeMarker 模板引擎版本 -->
+        <druid.version>1.1.10</druid.version> <!-- Druid 数据库连接池版本 -->
+        <spring-boot-admin-starter-client.version>2.3.1</spring-boot-admin-starter-client.version> <!-- Spring Boot Admin 客户端版本 -->
+        <knife4j.version>4.3.0</knife4j.version> <!-- Knife4j Swagger 增强工具版本 -->
+        <openapi.swagger.version>2.2.0</openapi.swagger.version> <!-- OpenAPI Swagger 版本 -->
+        <redisson.version>3.32.0</redisson.version> <!-- Redisson Redis 客户端版本 -->
+        <qps-helper.version>1.1.3-RELEASE</qps-helper.version> <!-- QPS 限流工具版本 -->
+        <alipay-sdk-java-version>4.38.197.ALL</alipay-sdk-java-version> <!-- 支付宝 SDK 版本 -->
+        <shardingsphere.version>5.3.2</shardingsphere.version> <!-- ShardingSphere 分库分表工具版本 -->
+        <!-- 移除了对 snakeyaml.version 的强制指定，让 Spring Boot 自动管理版本 -->
+        <spring-boot-starter-captcha.version>1.3.0</spring-boot-starter-captcha.version> <!-- 验证码 starter 版本 -->
+        <caffeine.version>2.9.3</caffeine.version> <!-- Caffeine 缓存库版本 -->
+        <jaxb.version>2.3.0</jaxb.version> <!-- JAXB XML 绑定库版本 -->
+        <activation.version>1.1.1</activation.version> <!-- Activation API 版本 -->
+        <spotless-maven-plugin.version>2.22.1</spotless-maven-plugin.version> <!-- Spotless 代码格式化插件版本 -->
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+    </dependencies>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler.version}</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>${project.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>${maven-resources.version}</version>
+                <configuration>
+                    <encoding>${project.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven-source.version}</version>
+                <configuration>
+                    <!--install、deploy时会上传源码jar包到仓库，默认是true-->
+                    <attach>true</attach>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-source</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${flatten-maven.version}</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                </configuration>
+                <executions>
+                    <!-- enable flattening -->
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <!-- ensure proper cleanup -->
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
