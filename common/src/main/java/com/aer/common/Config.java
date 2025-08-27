@@ -17,15 +17,15 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Import({MyBatisConfig.class, SwaggerConfig.class, JsonConfig.class})
 public class Config {
     @Bean
-    @Order(1)
-    public BaseParameterFilter filter(){
-        return new BaseParameterFilter();
-    }
-    @Bean
-    @Order(-10)
+    @Order(-10)  // 确保RequestWrapperFilter在BaseParameterFilter之前执行
     public RequestWrapperFilter requestWrapperFilter(){
         return new RequestWrapperFilter();
     }
-
+    
+    @Bean
+    @Order(1)   // BaseParameterFilter在RequestWrapperFilter之后执行
+    public BaseParameterFilter baseParameterFilter(){
+        return new BaseParameterFilter();
+    }
 
 }
