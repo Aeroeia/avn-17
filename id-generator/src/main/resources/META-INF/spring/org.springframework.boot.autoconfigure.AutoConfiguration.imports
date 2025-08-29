@@ -1,1 +1,3 @@
 damai.config.IdGeneratorAutoConfig
+baidu.config.WorkerNodeConfig
+baidu.config.IdGeneratorRedisConfig

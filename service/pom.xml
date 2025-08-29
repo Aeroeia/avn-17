@@ -49,6 +49,17 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+<!--        id-generator-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>id-generator</artifactId>
+            <version>${revision}</version>
+        </dependency>
+<!--        springboot-test-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 </project>
