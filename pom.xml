@@ -20,6 +20,7 @@
         <module>service</module>
         <module>initialize</module>
         <module>auth</module>
+        <module>id-generator</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
