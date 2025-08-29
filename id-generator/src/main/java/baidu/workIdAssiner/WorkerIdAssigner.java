@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package baidu;
+package baidu.workIdAssiner;
 
 /**
  * Represents a worker id assigner for {@link com.baidu.fsg.uid.impl.DefaultUidGenerator}

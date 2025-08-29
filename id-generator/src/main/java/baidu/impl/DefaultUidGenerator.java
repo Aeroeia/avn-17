@@ -17,7 +17,7 @@ package baidu.impl;
 
 import baidu.BitsAllocator;
 import baidu.UidGenerator;
-import baidu.WorkerIdAssigner;
+import baidu.workIdAssiner.WorkerIdAssigner;
 import baidu.exception.UidGenerateException;
 import baidu.utils.AbstractDateUtils;
 import damai.toolkits.SnowflakeIdGenerator;

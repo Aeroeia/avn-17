@@ -1,6 +1,7 @@
 package baidu.config;
 
-import baidu.WorkerIdAssigner;
+import baidu.workIdAssiner.RedisDisposableWorkerIdAssigner;
+import baidu.workIdAssiner.WorkerIdAssigner;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;

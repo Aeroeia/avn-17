@@ -1,6 +1,5 @@
-package baidu.config;
+package baidu.workIdAssiner;
 
-import baidu.WorkerIdAssigner;
 import com.aer.common.enums.BaseCode;
 import com.aer.common.exceptions.DaMaiFrameException;
 import org.springframework.data.redis.core.RedisTemplate;

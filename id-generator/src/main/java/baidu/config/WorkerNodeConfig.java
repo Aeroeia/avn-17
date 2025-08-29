@@ -1,7 +1,7 @@
 package baidu.config;
 
 import baidu.UidGenerator;
-import baidu.WorkerIdAssigner;
+import baidu.workIdAssiner.WorkerIdAssigner;
 import baidu.impl.CachedUidGenerator;
 import damai.toolkits.SnowflakeIdGenerator;
 import org.springframework.context.annotation.Bean;
