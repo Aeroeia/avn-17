@@ -1,0 +1,2 @@
+com.aer.captcha.cache.local.CaptchaCacheServiceMemImpl
+com.aer.captcha.cache.redis.CaptchaCacheServiceRedisImpl

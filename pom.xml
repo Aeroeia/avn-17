@@ -21,6 +21,7 @@
         <module>initialize</module>
         <module>auth</module>
         <module>id-generator</module>
+        <module>captcha</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
