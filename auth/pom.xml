@@ -35,12 +35,6 @@
             <artifactId>common</artifactId>
             <version>${revision}</version>
         </dependency>
-        <!--        auth-->
-        <dependency>
-            <groupId>com.avn</groupId>
-            <artifactId>auth</artifactId>
-            <version>${revision}</version>
-        </dependency>
         <!--        springboot-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

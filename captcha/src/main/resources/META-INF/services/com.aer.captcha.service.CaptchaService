@@ -1,0 +1,3 @@
+com.aer.captcha.service.impl.BlockPuzzleCaptchaServiceImpl
+com.aer.captcha.service.impl.ClickWordCaptchaServiceImpl
+com.aer.captcha.service.impl.DefaultCaptchaServiceImpl

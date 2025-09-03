@@ -22,6 +22,8 @@
         <module>id-generator</module>
         <module>captcha</module>
         <module>user</module>
+        <module>test-service</module>
+        <module>redis-lock</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
@@ -59,8 +61,6 @@
         <redisson.version>3.32.0</redisson.version> <!-- Redisson Redis 客户端版本 -->
         <qps-helper.version>1.1.3-RELEASE</qps-helper.version> <!-- QPS 限流工具版本 -->
         <alipay-sdk-java-version>4.38.197.ALL</alipay-sdk-java-version> <!-- 支付宝 SDK 版本 -->
-        <shardingsphere.version>5.3.2</shardingsphere.version> <!-- ShardingSphere 分库分表工具版本 -->
-        <!-- 移除了对 snakeyaml.version 的强制指定，让 Spring Boot 自动管理版本 -->
         <spring-boot-starter-captcha.version>1.3.0</spring-boot-starter-captcha.version> <!-- 验证码 starter 版本 -->
         <caffeine.version>2.9.3</caffeine.version> <!-- Caffeine 缓存库版本 -->
         <jaxb.version>2.3.0</jaxb.version> <!-- JAXB XML 绑定库版本 -->
