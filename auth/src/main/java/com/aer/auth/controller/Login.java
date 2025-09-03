@@ -1,34 +1,32 @@
-package com.aer.service.user;
+package com.aer.auth.controller;
 
 import cn.hutool.core.util.RandomUtil;
-
+import com.aer.auth.domain.dto.UserDTO;
 import com.aer.auth.utils.TokenUtil;
 import com.aer.common.utils.SpringUtil;
-
-import com.aer.service.user.domain.dto.UserDTO;
 import com.alibaba.fastjson.JSON;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/user")
 @Slf4j
 @RequiredArgsConstructor
+@Tag(name = "用户登录接口")
 public class Login {
     private final StringRedisTemplate redisTemplate;
     private final String USER_LOGIN = "user_login_%s_%s";
     private final String tokenSecret = "CSYZWECHAT";
     @PostMapping("/login")
+    @Operation(summary = "用户登录")
     public String login(@RequestBody UserDTO userDto){
         log.info("login user : {}", userDto);
         String key = String.format(USER_LOGIN,1,1);

@@ -6,7 +6,8 @@
  */
 package com.aer.captcha.model.common;
 
-import com.damai.captcha.util.StringUtils;
+
+import com.aer.captcha.utils.StringUtils;
 
 import java.io.Serializable;
 

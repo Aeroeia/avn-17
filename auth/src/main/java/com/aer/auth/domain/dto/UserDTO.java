@@ -1,4 +1,4 @@
-package com.aer.service.user.domain.dto;
+package com.aer.auth.domain.dto;
 
 import lombok.Data;
 
