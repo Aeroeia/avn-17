@@ -6,7 +6,7 @@ import java.io.PrintWriter;
 public class Main {
     public static void main(String[] args) throws IOException {
         String str = "abc";
-        System.out.println(str = str.concat("/"));
+        System.out.println(str.substring(1, 2));
     }
 
 }

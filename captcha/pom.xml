@@ -21,6 +21,7 @@
             <groupId>com.avn</groupId>
             <artifactId>common</artifactId>
             <version>${revision}</version>
+            <optional>true</optional>
         </dependency>
         <!--        redis-->
         <dependency>
