@@ -24,6 +24,7 @@
         <module>user</module>
         <module>test-service</module>
         <module>redis-lock</module>
+        <module>repeat-limit</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>

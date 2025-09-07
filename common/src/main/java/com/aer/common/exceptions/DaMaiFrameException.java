@@ -22,6 +22,8 @@ public class DaMaiFrameException extends BaseException {
 
 	public DaMaiFrameException(String message) {
 		super(message);
+		this.code = 201;
+		this.message = message;
 	}
 	
 	

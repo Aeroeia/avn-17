@@ -17,7 +17,7 @@ import java.lang.reflect.Method;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Spel {
+public class SPELUtil {
     private static final Pattern pattern = Pattern.compile("\\#\\{([^\\}]*)\\}");
     /**
      * 方法参数解析器
