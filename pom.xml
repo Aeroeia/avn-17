@@ -25,6 +25,7 @@
         <module>test-service</module>
         <module>redis-lock</module>
         <module>repeat-limit</module>
+        <module>proxy-demo</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
