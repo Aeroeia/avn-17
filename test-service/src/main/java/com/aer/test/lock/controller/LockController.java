@@ -1,6 +1,6 @@
-package com.aer.test.controller;
+package com.aer.test.lock.controller;
 
-import com.aer.test.service.TestService;
+import com.aer.test.lock.service.LockService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -11,25 +11,19 @@ import org.springframework.web.bind.annotation.RestController;
 
 @Slf4j
 @RestController
-@RequestMapping("/test")
+@RequestMapping("/lock")
 @RequiredArgsConstructor
 @Tag(name = "测试接口")
-public class TestController {
-    private final TestService testService;
+public class LockController {
+    private final LockService testService;
+
     @GetMapping("/1")
     @Operation(summary = "测试lock、SPEL")
     public String test() {
-        TestService.SpelTest spelTest = new TestService.SpelTest();
+        LockService.SpelTest spelTest = new LockService.SpelTest();
         spelTest.setId(1L);
         testService.lockTest(spelTest);
         return "test";
     }
-    @GetMapping("/2")
-    @Operation(summary = "测试幂等")
-    public String test2(){
-        TestService.LimitTest limitTest = new TestService.LimitTest();
-        limitTest.setName("aer");
-        testService.limitTest(limitTest);
-        return "success";
-    }
+
 }

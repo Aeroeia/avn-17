@@ -26,6 +26,7 @@
         <module>redis-lock</module>
         <module>repeat-limit</module>
         <module>proxy-demo</module>
+        <module>redis-delayQueue</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
