@@ -19,7 +19,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 public class CaptchaHandle {
     
     private final CaptchaService captchaService;
-    
     public ResponseModel getCaptcha(CaptchaVO captchaVO) {
         RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
         assert requestAttributes != null;

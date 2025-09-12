@@ -17,11 +17,19 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
+<!--        RedisStream-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>redis-stream</artifactId>
+            <version>${revision}</version>
+        </dependency>
+<!--        common-->
         <dependency>
             <groupId>com.avn</groupId>
             <artifactId>common</artifactId>
             <version>${revision}</version>
         </dependency>
+<!--        delayQueue-->
         <dependency>
             <groupId>com.avn</groupId>
             <artifactId>redis-delayQueue</artifactId>
