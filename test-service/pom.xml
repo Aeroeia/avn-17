@@ -17,6 +17,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
+<!--        Init-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>initialize</artifactId>
+            <version>${revision}</version>
+        </dependency>
 <!--        RedisStream-->
         <dependency>
             <groupId>com.avn</groupId>
