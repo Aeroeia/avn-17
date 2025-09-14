@@ -1,1 +1,2 @@
 config.InitializeAutoConfig
+composite.CompositeAutoConfiguration
