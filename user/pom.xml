@@ -61,11 +61,18 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+<!--        图形验证码-->
         <dependency>
             <groupId>com.avn</groupId>
             <artifactId>captcha</artifactId>
             <version>1.0.0</version>
             <scope>compile</scope>
+        </dependency>
+<!--        bloom-filter-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>bloolm-filter</artifactId>
+            <version>${revision}</version>
         </dependency>
     </dependencies>
 </project>

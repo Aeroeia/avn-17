@@ -17,6 +17,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
+<!--        bloomFilter-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>bloolm-filter</artifactId>
+            <version>${revision}</version>
+        </dependency>
 <!--        Init-->
         <dependency>
             <groupId>com.avn</groupId>

@@ -28,6 +28,7 @@
         <module>proxy-demo</module>
         <module>redis-delayQueue</module>
         <module>redis-stream</module>
+        <module>bloolm-filter</module>
     </modules>
     <properties>
         <revision>1.0.0</revision>
@@ -169,4 +170,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
