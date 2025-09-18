@@ -34,7 +34,7 @@ springdoc:
     - group: 'default'
       paths-to-match: '/**'
       #生成文档所需的扫包路径，一般为启动类目录
-      packages-to-scan: com.aer.service
+      packages-to-scan: com.aer.user
 
 #knife4j配置
 knife4j:
