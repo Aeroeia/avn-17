@@ -1,6 +1,6 @@
-package com.aer.common.config.filter;
+package com.aer.common.filter;
 
-import com.aer.common.config.filter.wrapper.CustomizeRequestWrapper;
+import com.aer.common.filter.wrapper.CustomizeRequestWrapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -3,6 +3,7 @@ package com.aer.user.controller;
 import com.aer.captcha.model.common.ResponseModel;
 import com.aer.captcha.model.vo.CaptchaVO;
 import com.aer.common.ApiResponse;
+import com.aer.user.domain.vo.CheckNeedCaptchaDataVo;
 import com.aer.user.service.UserCaptchaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

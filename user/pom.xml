@@ -29,11 +29,6 @@
             <artifactId>auth</artifactId>
             <version>${revision}</version>
         </dependency>
-        <!--        springboot-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
-        </dependency>
         <!--        redis-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -65,14 +60,28 @@
         <dependency>
             <groupId>com.avn</groupId>
             <artifactId>captcha</artifactId>
-            <version>1.0.0</version>
-            <scope>compile</scope>
+            <version>${revision}</version>
         </dependency>
 <!--        bloom-filter-->
         <dependency>
             <groupId>com.avn</groupId>
-            <artifactId>bloolm-filter</artifactId>
+            <artifactId>bloom-filter</artifactId>
+            <version>${revision}</version>
+        </dependency>
+<!--        init-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>initialize</artifactId>
             <version>${revision}</version>
         </dependency>
     </dependencies>
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>

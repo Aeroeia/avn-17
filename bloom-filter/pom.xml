@@ -9,7 +9,7 @@
         <version>${revision}</version>
     </parent>
 
-    <artifactId>bloolm-filter</artifactId>
+    <artifactId>bloom-filter</artifactId>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

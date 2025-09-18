@@ -20,7 +20,7 @@
 <!--        bloomFilter-->
         <dependency>
             <groupId>com.avn</groupId>
-            <artifactId>bloolm-filter</artifactId>
+            <artifactId>bloom-filter</artifactId>
             <version>${revision}</version>
         </dependency>
 <!--        Init-->
@@ -65,11 +65,6 @@
             <artifactId>auth</artifactId>
             <version>${revision}</version>
         </dependency>
-        <!--        springboot-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
-        </dependency>
         <!--        mysql连接-->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -87,4 +82,5 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
 </project>

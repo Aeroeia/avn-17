@@ -1,7 +1,5 @@
-package com.aer.common.config.filter;
+package com.aer.common.filter;
 
-import cn.hutool.core.util.StrUtil;
-import com.aer.common.config.filter.wrapper.CustomizeRequestWrapper;
 import com.aer.common.threadlocal.BaseParameterHolder;
 import com.aer.common.utils.StringUtil;
 import jakarta.servlet.FilterChain;
