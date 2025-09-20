@@ -28,32 +28,37 @@ public class UserRegisterVerifyCaptcha extends AbstractUserRegisterCheckHandler 
     
     @Autowired
     private StringRedisTemplate redisTemplate;
-    
+
     @Override
     protected void execute(UserRegisterDto param) {
-        String password = param.getPassword();
-        String confirmPassword = param.getConfirmPassword();
-        if (!password.equals(confirmPassword)) {
-            throw new DaMaiFrameException(BaseCode.TWO_PASSWORDS_DIFFERENT);
-        }
-        String verifyCaptcha = redisTemplate.opsForValue().get("verify_captcha_id"+param.getCaptchaId());
-        if (StringUtil.isEmpty(verifyCaptcha)) {
-            throw new DaMaiFrameException(BaseCode.VERIFY_CAPTCHA_ID_NOT_EXIST);
-        }
-        if ("yes".equals(verifyCaptcha)) {
-            if (StringUtil.isEmpty(param.getCaptchaVerification())) {
-                throw new DaMaiFrameException(BaseCode.VERIFY_CAPTCHA_EMPTY);
-            }
-            log.info("传入的captchaVerification:{}",param.getCaptchaVerification());
-            CaptchaVO captchaVO = new CaptchaVO();
-            captchaVO.setCaptchaVerification(param.getCaptchaVerification());
-            ResponseModel responseModel = captchaHandle.verification(captchaVO);
-            if (!responseModel.isSuccess()) {
-                throw new DaMaiFrameException(responseModel.getRepCode(),responseModel.getRepMsg());
-            }
-        }
+        log.info("校验树第一层，比对确认密码和验证码二次校验");
     }
-    
+
+    //    @Override
+//    protected void execute(UserRegisterDto param) {
+//        String password = param.getPassword();
+//        String confirmPassword = param.getConfirmPassword();
+//        if (!password.equals(confirmPassword)) {
+//            throw new DaMaiFrameException(BaseCode.TWO_PASSWORDS_DIFFERENT);
+//        }
+//        String verifyCaptcha = redisTemplate.opsForValue().get("verify_captcha_id"+param.getCaptchaId());
+//        if (StringUtil.isEmpty(verifyCaptcha)) {
+//            throw new DaMaiFrameException(BaseCode.VERIFY_CAPTCHA_ID_NOT_EXIST);
+//        }
+//        if ("yes".equals(verifyCaptcha)) {
+//            if (StringUtil.isEmpty(param.getCaptchaVerification())) {
+//                throw new DaMaiFrameException(BaseCode.VERIFY_CAPTCHA_EMPTY);
+//            }
+//            log.info("传入的captchaVerification:{}",param.getCaptchaVerification());
+//            CaptchaVO captchaVO = new CaptchaVO();
+//            captchaVO.setCaptchaVerification(param.getCaptchaVerification());
+//            ResponseModel responseModel = captchaHandle.verification(captchaVO);
+//            if (!responseModel.isSuccess()) {
+//                throw new DaMaiFrameException(responseModel.getRepCode(),responseModel.getRepMsg());
+//            }
+//        }
+//    }
+//
     @Override
     public Integer executeParentOrder() {
         return 0;

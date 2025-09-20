@@ -3,6 +3,7 @@ package com.aer.user.domain.po;
 import com.aer.user.domain.BaseTableData;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,6 +15,7 @@ import java.io.Serializable;
  **/
 @Data
 @TableName("d_user")
+@Accessors(chain = true)
 public class User extends BaseTableData implements Serializable {
 
     @Serial

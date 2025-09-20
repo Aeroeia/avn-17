@@ -12,10 +12,8 @@ spring:
       port: 6379
       timeout: 3000
   datasource:
-    url: jdbc:mysql://localhost:3306/damai_user_0?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: 890890
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:classpath:shardingsphere-user-local.yaml
 server:
   port: 8082
 

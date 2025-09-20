@@ -5,6 +5,7 @@ import com.aer.common.exceptions.DaMaiFrameException;
 import com.aer.user.composite.AbstractUserRegisterCheckHandler;
 import com.aer.user.domain.dto.UserRegisterDto;
 import com.aer.user.tool.RequestCounter;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Component;
  * @author: 阿星不是程序员
  **/
 @Component
+@Slf4j
 public class UserRegisterCountCheckHandler extends AbstractUserRegisterCheckHandler {
     
     @Autowired
@@ -21,6 +23,7 @@ public class UserRegisterCountCheckHandler extends AbstractUserRegisterCheckHand
     
     @Override
     protected void execute(final UserRegisterDto param) {
+        log.info("校验树第二层-1：单机限流");
         boolean result = requestCounter.onRequest();
         if (result) {
             throw new DaMaiFrameException(BaseCode.USER_REGISTER_FREQUENCY);

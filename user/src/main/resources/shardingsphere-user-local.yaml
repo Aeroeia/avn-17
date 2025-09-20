@@ -1,0 +1,100 @@
+dataSources:
+  ds_0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/damai_user_0?useUnicode=true&characterEncoding=UTF-8&rewriteBatchedStatements=true&allowMultiQueries=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: 890890
+  ds_1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/damai_user_1?useUnicode=true&characterEncoding=UTF-8&rewriteBatchedStatements=true&allowMultiQueries=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: 890890
+
+rules:
+  - !SHARDING
+    tables:
+      d_user_mobile:
+        actualDataNodes: ds_${0..1}.d_user_mobile_${0..1}
+        databaseStrategy:
+          standard:
+            shardingColumn: mobile
+            shardingAlgorithmName: "databaseUserMobileHashModModel"
+        tableStrategy:
+          standard:
+            shardingColumn: mobile
+            shardingAlgorithmName: "tableUserMobileHashMod"
+      d_user_email:
+        actualDataNodes: ds_${0..1}.d_user_email_${0..1}
+        databaseStrategy:
+          standard:
+            shardingColumn: email
+            shardingAlgorithmName: "databaseUserEmailHashModModel"
+        tableStrategy:
+          standard:
+            shardingColumn: email
+            shardingAlgorithmName: "tableUserEmailHashMod"
+      d_user:
+        actualDataNodes: ds_${0..1}.d_user_${0..1}
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: "databaseUserModModel"
+        tableStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: "tableUserModModel"
+      d_ticket_user:
+        actualDataNodes: ds_${0..1}.d_ticket_user_${0..1}
+        databaseStrategy:
+          standard:
+            shardingColumn: user_id
+            shardingAlgorithmName: "databaseTicketUserModModel"
+        tableStrategy:
+          standard:
+            shardingColumn: user_id
+            shardingAlgorithmName: "tableTicketUserModModel"
+    shardingAlgorithms:
+      databaseUserMobileHashModModel:
+        type: CLASS_BASED
+        props:
+          strategy: STANDARD
+          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
+          sharding-count: 2
+      tableUserMobileHashMod:
+        type: CLASS_BASED
+        props:
+          strategy: STANDARD
+          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
+          sharding-count: 2
+      databaseUserEmailHashModModel:
+        type: CLASS_BASED
+        props:
+          strategy: STANDARD
+          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
+          sharding-count: 2
+      tableUserEmailHashMod:
+        type: CLASS_BASED
+        props:
+          strategy: STANDARD
+          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
+          sharding-count: 2
+      databaseUserModModel:
+        type: MOD
+        props:
+          sharding-count: 2
+      tableUserModModel:
+        type: MOD
+        props:
+          sharding-count: 2
+      databaseTicketUserModModel:
+        type: MOD
+        props:
+          sharding-count: 2
+      tableTicketUserModModel:
+        type: MOD
+        props:
+          sharding-count: 2
+props:
+  sql-show: true

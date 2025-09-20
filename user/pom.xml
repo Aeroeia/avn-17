@@ -74,6 +74,12 @@
             <artifactId>initialize</artifactId>
             <version>${revision}</version>
         </dependency>
+<!--        lock-->
+        <dependency>
+            <groupId>com.avn</groupId>
+            <artifactId>redis-lock</artifactId>
+            <version>${revision}</version>
+        </dependency>
     </dependencies>
     <build>
         <finalName>${project.artifactId}</finalName>
