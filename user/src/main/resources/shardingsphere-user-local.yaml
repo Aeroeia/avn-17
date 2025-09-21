@@ -20,65 +20,57 @@ rules:
         databaseStrategy:
           standard:
             shardingColumn: mobile
-            shardingAlgorithmName: "databaseUserMobileHashModModel"
+            shardingAlgorithmName: databaseUserMobileHashModModel
         tableStrategy:
           standard:
             shardingColumn: mobile
-            shardingAlgorithmName: "tableUserMobileHashMod"
+            shardingAlgorithmName: tableUserMobileHashMod
       d_user_email:
         actualDataNodes: ds_${0..1}.d_user_email_${0..1}
         databaseStrategy:
           standard:
             shardingColumn: email
-            shardingAlgorithmName: "databaseUserEmailHashModModel"
+            shardingAlgorithmName: databaseUserEmailHashModModel
         tableStrategy:
           standard:
             shardingColumn: email
-            shardingAlgorithmName: "tableUserEmailHashMod"
+            shardingAlgorithmName: tableUserEmailHashMod
       d_user:
         actualDataNodes: ds_${0..1}.d_user_${0..1}
         databaseStrategy:
           standard:
             shardingColumn: id
-            shardingAlgorithmName: "databaseUserModModel"
+            shardingAlgorithmName: databaseUserModModel
         tableStrategy:
           standard:
             shardingColumn: id
-            shardingAlgorithmName: "tableUserModModel"
+            shardingAlgorithmName: tableUserModModel
       d_ticket_user:
         actualDataNodes: ds_${0..1}.d_ticket_user_${0..1}
         databaseStrategy:
           standard:
             shardingColumn: user_id
-            shardingAlgorithmName: "databaseTicketUserModModel"
+            shardingAlgorithmName: databaseTicketUserModModel
         tableStrategy:
           standard:
             shardingColumn: user_id
-            shardingAlgorithmName: "tableTicketUserModModel"
+            shardingAlgorithmName: tableTicketUserModModel
     shardingAlgorithms:
       databaseUserMobileHashModModel:
-        type: CLASS_BASED
+        type: HASH_MOD
         props:
-          strategy: STANDARD
-          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
           sharding-count: 2
       tableUserMobileHashMod:
-        type: CLASS_BASED
+        type: HASH_MOD
         props:
-          strategy: STANDARD
-          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
           sharding-count: 2
       databaseUserEmailHashModModel:
-        type: CLASS_BASED
+        type: HASH_MOD
         props:
-          strategy: STANDARD
-          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
           sharding-count: 2
       tableUserEmailHashMod:
-        type: CLASS_BASED
+        type: HASH_MOD
         props:
-          strategy: STANDARD
-          algorithmClassName: com.aer.user.algorithm.StringHashModShardingAlgorithm
           sharding-count: 2
       databaseUserModModel:
         type: MOD

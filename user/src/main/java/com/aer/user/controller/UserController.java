@@ -1,5 +1,6 @@
 package com.aer.user.controller;
 
+import com.aer.user.domain.po.UserMobile;
 import com.aer.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,5 +23,10 @@ public class UserController {
     {
         userService.register();
         return "注册成功";
+    }
+    @GetMapping("/get")
+    public UserMobile get(){
+        String mobile = "123456789";
+        return userService.getByMobile(mobile);
     }
 }

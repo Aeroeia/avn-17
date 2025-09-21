@@ -29,7 +29,8 @@ public class StringHashModShardingAlgorithm implements StandardShardingAlgorithm
         String value = shardingValue.getValue();
         // 对字符串进行哈希处理，然后取模
         int hashCode = value.hashCode();
-        int index = Math.abs(hashCode) % shardingCount;
+        hashCode = hashCode^(hashCode>>16);
+        int index = Math.abs(hashCode) & (shardingCount-1);
         
         // 查找匹配的目标表或数据库
         for (String targetName : availableTargetNames) {
